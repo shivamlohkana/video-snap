@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 300px; margin: 0; padding: 14px 16px; font: 13px/1.4 system-ui, sans-serif; color: #222; }
+  h1 { font-size: 16px; margin: 0 0 12px; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; gap: 8px; }
+  label { font-weight: 500; }
+  select { width: 130px; padding: 4px 6px; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+  .switch { position: relative; width: 44px; height: 24px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #ccc; border-radius: 24px; cursor: pointer; transition: .2s; }
+  .slider:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+  .switch input:checked + .slider { background: #e53935; }
+  .switch input:checked + .slider:before { transform: translateX(20px); }
+  .folder { background: #f4f4f4; border-radius: 6px; padding: 8px 10px; margin: 10px 0; word-break: break-all; }
+  .folder b { display: block; font-size: 12px; color: #666; font-weight: 500; margin-bottom: 2px; }
+  #lastFile { margin-top: 6px; font-size: 12px; color: #555; }
+  button { font: inherit; padding: 6px 10px; border-radius: 5px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  button:hover { background: #f0f0f0; }
+  button.primary { background: #e53935; color: #fff; border-color: #e53935; }
+  button.primary:hover { background: #c62828; }
+  .btns { display: flex; gap: 6px; }
+  .btns button { flex: 1; }
+  #open { width: 100%; margin-bottom: 6px; }
+  #edit { border: 1px solid #e53935; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+  #edit p { margin: 0 0 6px; font-size: 12px; color: #555; }
+  #edit .line { display: flex; gap: 6px; }
+  #folderInput { flex: 1; min-width: 0; padding: 5px 7px; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+  .status { font-size: 12px; min-height: 16px; margin-top: 6px; color: #2e7d32; }
+  .status.err { color: #c62828; }
+  .warn { display: none; background: #fff3e0; border: 1px solid #ffb74d; border-radius: 6px; padding: 8px; margin: 8px 0; font-size: 12px; }
+  .warn button { margin-top: 6px; width: 100%; }
+  .hint { color: #666; font-size: 12px; margin-top: 10px; border-top: 1px solid #eee; padding-top: 8px; }
+</style>
+</head>
+<body>
+  <h1>📸 Video Snap</h1>
+
+  <div class="row" style="font-size:14px">
+    <label for="enabled">Snapshot button</label>
+    <label class="switch"><input type="checkbox" id="enabled"><span class="slider"></span></label>
+  </div>
+
+  <div class="folder"><b>Saving to</b><span id="folderPath">Downloads\VideoSnaps</span><div id="lastFile"></div></div>
+
+  <div id="edit" hidden>
+    <p>Folder inside <b>Downloads</b>, e.g. <b>oosd\unit 3</b>. You can also paste the full path from File Explorer's address bar.</p>
+    <div class="line">
+      <input id="folderInput" placeholder="oosd\unit 3" spellcheck="false">
+      <button id="saveFolder" class="primary">Save</button>
+    </div>
+  </div>
+
+  <button id="open">📂 Open folder</button>
+  <div class="btns">
+    <button id="change" class="primary">Change folder…</button>
+    <button id="restart">Restart at 1</button>
+  </div>
+  <div class="status" id="status"></div>
+
+  <div class="warn" id="warn">
+    <b>Brave is asking where to save every file.</b> That's a Brave setting the extension can't override. Turn off <b>“Ask where to save each file before downloading”</b> and snapshots will save silently.
+    <button id="openSettings">Open Brave download settings</button>
+  </div>
+
+  <div class="row">
+    <label for="naming">File names</label>
+    <select id="naming">
+      <option value="number">1, 2, 3…</option>
+      <option value="title">Title + time</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label for="format">Format</label>
+    <select id="format">
+      <option value="png">PNG (best)</option>
+      <option value="jpg">JPG (smaller)</option>
+    </select>
+  </div>
+
+  <div class="hint">Shortcut: <b>Alt+Shift+S</b></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

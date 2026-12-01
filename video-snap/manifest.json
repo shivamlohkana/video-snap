@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Video Snap",
+  "version": "1.0.0",
+  "description": "Adds a screenshot button to every video (YouTube and others). One click saves the current frame to a folder.",
+  "permissions": ["storage", "downloads", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Video Snap",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "take-snapshot": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Snap the video that is playing"
+    }
+  }
+}
