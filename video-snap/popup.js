@@ -39,12 +39,18 @@ $("change").addEventListener("click", () => {
   if (!$("edit").hidden) { $("folderInput").focus(); $("folderInput").select(); }
 });
 
-function saveFolder() {
-  chrome.runtime.sendMessage({ type: "set-folder", value: $("folderInput").value }, (res) => {
-    if (!res || !res.ok) return status((res && res.error) || "Couldn't set that folder", true);
+// The popup saves the folder itself (no round trip to the background worker),
+// so this works even if the worker is asleep or still running older code.
+async function saveFolder() {
+  try {
+    const res = await parseFolderInput($("folderInput").value);
+    if (res.error) return status(res.error, true);
+    await chrome.storage.sync.set({ folder: res.folder, pickNext: false });
     $("edit").hidden = true;
     status("Saved. Every snapshot now goes to Downloads" + (res.folder ? "\\" + win(res.folder) : "") + ", no questions asked.");
-  });
+  } catch (e) {
+    status("Couldn't set that folder: " + ((e && e.message) || e), true);
+  }
 }
 $("saveFolder").addEventListener("click", saveFolder);
 $("folderInput").addEventListener("keydown", (e) => { if (e.key === "Enter") saveFolder(); });
